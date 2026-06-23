@@ -1,0 +1,6 @@
+name = "clickbait-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+ELEVENLABS_VOICE_ID = "replace-with-your-voice-id"

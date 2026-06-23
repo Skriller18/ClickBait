@@ -1,0 +1,15 @@
+{
+  "name": "clickbait-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "secret:anthropic": "wrangler secret put ANTHROPIC_API_KEY",
+    "secret:elevenlabs": "wrangler secret put ELEVENLABS_API_KEY"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.0"
+  }
+}

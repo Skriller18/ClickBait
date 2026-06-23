@@ -1,0 +1,54 @@
+{
+  "name": "clickbait",
+  "version": "0.1.0",
+  "description": "A cross-platform screen-aware AI buddy that lives next to your cursor.",
+  "main": "src/main.js",
+  "author": "ClickBait",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.clickbait.buddy",
+    "productName": "ClickBait",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSCameraUsageDescription": "ClickBait can capture your screen so the AI can understand what you are working on.",
+        "NSMicrophoneUsageDescription": "ClickBait can use your microphone for future push-to-talk voice input.",
+        "NSScreenCaptureUsageDescription": "ClickBait needs screen recording access to answer questions about your screen."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

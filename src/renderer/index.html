@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClickBait</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="panel" class="panel-root hidden">
+      <section class="panel-shell">
+        <header class="panel-header">
+          <div class="brand-mark"></div>
+          <div>
+            <h1>ClickBait</h1>
+            <p>Screen-aware AI buddy</p>
+          </div>
+        </header>
+
+        <label class="field-label" for="workerUrl">Worker URL</label>
+        <input id="workerUrl" class="input" placeholder="https://your-worker.workers.dev" />
+
+        <label class="toggle-row">
+          <input id="ttsEnabled" type="checkbox" />
+          <span>Speak responses with TTS</span>
+        </label>
+
+        <label class="field-label" for="prompt">Ask about your screen</label>
+        <textarea id="prompt" class="textarea" placeholder="What should I click next?"></textarea>
+
+        <div class="button-row">
+          <button id="askButton" class="primary-button">Ask</button>
+          <button id="agentButton" class="secondary-button">Agent</button>
+        </div>
+
+        <p id="status" class="status-text">Set a Worker URL, then ask a screen question.</p>
+        <audio id="audioPlayer"></audio>
+      </section>
+    </main>
+
+    <main id="overlay" class="overlay-root hidden">
+      <div id="cursorBuddy" class="cursor-buddy">
+        <div class="cursor-arrow"></div>
+        <div id="bubble" class="response-bubble hidden"></div>
+      </div>
+      <div id="pointMarker" class="point-marker hidden"></div>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
